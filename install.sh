@@ -67,5 +67,5 @@ echo "=== ГОТОВО! Рестартирай системата, за да в�
 
 echo "=== 8. Инсталиране на Brave Browser (brave-origin) ==="
 if ! command -v brave-origin-stable >/dev/null 2>&1; then
-    curl -fsS https://https://githubusercontent.com/itsmeCRYPTD/install.sh/main/install.sh | CHANNEL=origin sh || true
+    curl -fsS https://githubusercontent.com/itsmeCRYPTD/install.sh/main/install.sh | CHANNEL=origin sh || true
 fi
