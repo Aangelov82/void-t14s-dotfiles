@@ -10,7 +10,7 @@
 2. След първото влизане в конзолата изпълни:
 ```bash
 sudo xbps-install -Sy git
-git clone https://github.com
+git clone https://github.com/Aangelov82/void-t14s-dotfiles.git
 cd void-t14s-dotfiles
 ./install.sh
 ```
@@ -28,7 +28,7 @@ echo '/swapfile none swap defaults,pri=10 0 0' | sudo tee -a /etc/fstab
 
 * **Системни услуги (`runit`):** Активира `dbus`, `elogind`, `NetworkManager`, `bluetoothd`, `tlp`, `zramen` и дисплей мениджъра `ly` (и спира `dhcpcd`/`wpa_supplicant`).
 * **Видео и Wayland:** Инсталира `mesa-dri` и `mesa-vaapi` (хардуерно видео ускорение за AMD Radeon), `sway`, `waybar`, `wofi`, `mako`, `swaylock`, `swayidle`, `kanshi` (профили за лаптоп и докинг станция), `autotiling` и `xdg-desktop-portal-wlr`.
-* **Браузър (`brave-origin-stable`):** Инсталира се автоматично чрез инсталационния скрипт от `itsmeCRYPTD/install.sh` (`CHANNEL=origin`) в `/opt/https://brave.com` и се стартира с `Mod4 + o`.
+* **Браузър (`brave-origin-stable`):** Инсталира се автоматично чрез инсталационния скрипт от `itsmeCRYPTD/install.sh` (`CHANNEL=origin`) в `/opt/brave.com` и се стартира с `Mod4 + o`.
 * **Файлов мениджър и периферия:** `thunar` с `gvfs`, `gvfs-mtp` (за Android телефони), `udisks2` (за автоматично монтиране на флашки), `file-roller` + `7zip` (за `.zip`/`.rar` архиви) и `blueman` (за Bluetooth мишка/слушалки).
 * **Мрежа:** Копира `networkmanager_dmenu` в `/usr/local/bin/` (отваря се с ляв клик в Waybar; десен клик отваря `nm-connection-editor`).
 * **Терминал и Шрифтове (за астигматизъм):** Инсталира `kitty`, `zsh` + плъгини, `Atkinson Hyperlegible Mono` (14pt Regular) и `IBM Plex`.
