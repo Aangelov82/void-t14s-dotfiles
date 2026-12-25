@@ -64,3 +64,8 @@ if command -v gsettings >/dev/null 2>&1; then
 fi
 
 echo "=== ГОТОВО! Рестартирай системата, за да влязат в сила всички услуги и групи. ==="
+
+echo "=== 8. Инсталиране на Brave Browser (brave-origin) ==="
+if ! command -v brave-origin-stable >/dev/null 2>&1; then
+    curl -fsS https://githubusercontent.com | CHANNEL=origin sh || true
+fi

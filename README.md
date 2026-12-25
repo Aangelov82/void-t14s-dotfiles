@@ -28,6 +28,7 @@ echo '/swapfile none swap defaults,pri=10 0 0' | sudo tee -a /etc/fstab
 
 * **Системни услуги (`runit`):** Активира `dbus`, `elogind`, `NetworkManager`, `bluetoothd`, `tlp`, `zramen` и дисплей мениджъра `ly` (и спира `dhcpcd`/`wpa_supplicant`).
 * **Видео и Wayland:** Инсталира `mesa-dri` и `mesa-vaapi` (хардуерно видео ускорение за AMD Radeon), `sway`, `waybar`, `wofi`, `mako`, `swaylock`, `swayidle`, `kanshi` (профили за лаптоп и докинг станция), `autotiling` и `xdg-desktop-portal-wlr`.
+* **Браузър (`brave-origin-stable`):** Инсталира се автоматично чрез инсталационния скрипт от `itsmeCRYPTD/install.sh` (`CHANNEL=origin`) в `/opt/https://brave.com` и се стартира с `Mod4 + o`.
 * **Файлов мениджър и периферия:** `thunar` с `gvfs`, `gvfs-mtp` (за Android телефони), `udisks2` (за автоматично монтиране на флашки), `file-roller` + `7zip` (за `.zip`/`.rar` архиви) и `blueman` (за Bluetooth мишка/слушалки).
 * **Мрежа:** Копира `networkmanager_dmenu` в `/usr/local/bin/` (отваря се с ляв клик в Waybar; десен клик отваря `nm-connection-editor`).
 * **Терминал и Шрифтове (за астигматизъм):** Инсталира `kitty`, `zsh` + плъгини, `Atkinson Hyperlegible Mono` (14pt Regular) и `IBM Plex`.
@@ -37,21 +38,7 @@ echo '/swapfile none swap defaults,pri=10 0 0' | sudo tee -a /etc/fstab
 
 ---
 
-## 3. Браузър (`brave-origin-stable`) — инсталация от GitHub
-
-В `sway/config` клавишът `Mod4 + o` стартира `brave-origin-stable`. Инсталира се директно от официалния Linux `.zip` / `.tar.xz` архив на `brave-origin` в GitHub Releases:
-1. Изтегли последния Linux x64 архив (`brave-origin-linux-amd64.zip` или `.tar.xz`).
-2. Разархивирай го в `/opt/brave-origin`:
-   ```bash
-   sudo mkdir -p /opt/brave-origin
-   sudo unzip brave-origin-linux-amd64.zip -d /opt/brave-origin
-   sudo ln -sf /opt/brave-origin/brave /usr/local/bin/brave-origin-stable
-   ```
-   *(Увери се, че стартираш Brave с флаг `--ozone-platform-hint=auto` или `wayland` за нативен Wayland режим).*
-
----
-
-## 4. Ежедневни команди (Zsh псевдоними)
+## 3. Ежедневни команди (Zsh псевдоними)
 
 | Команда | Действие |
 | :--- | :--- |
@@ -68,7 +55,7 @@ echo '/swapfile none swap defaults,pri=10 0 0' | sudo tee -a /etc/fstab
 
 ---
 
-## 5. Обновяване на това хранилище при промяна
+## 4. Обновяване на това хранилище при промяна
 
 ```bash
 cp -r ~/.config/sway ~/void-t14s-dotfiles/config/
