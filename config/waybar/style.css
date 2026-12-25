@@ -1,0 +1,138 @@
+/* ============================================
+   Waybar - One Dark (Квадратен стил за T14s)
+   ============================================ */
+
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "Atkinson Hyperlegible Mono", "Symbols Nerd Font";
+    font-size: 15px;
+    font-weight: 500;
+    min-height: 0;
+}
+
+window#waybar {
+    background: rgba(30, 34, 42, 0.95);
+    color: #abb2bf;
+    border-bottom: 1px solid #3e4451;
+}
+
+/* ---- Работни пространства (квадратни) ---- */
+#workspaces button {
+    padding: 2px 8px;
+    margin: 2px 2px;
+    color: #5c6370;
+    background: transparent;
+    min-width: 24px;
+    min-height: 24px;
+}
+
+#workspaces button.focused {
+    color: #ffffff;
+    background: rgba(97, 175, 239, 0.2);
+    border: 1px solid #61afef;
+}
+
+#workspaces button.urgent {
+    color: #1e222a;
+    background: #e06c75;
+    border: 1px solid #e06c75;
+}
+
+#workspaces button:hover {
+    color: #abb2bf;
+    background: rgba(97, 175, 239, 0.12);
+}
+
+#mode {
+    padding: 0 8px;
+    margin: 2px 4px;
+    background: #e06c75;
+    color: #1e222a;
+    font-weight: bold;
+}
+
+/* ---- Общи настройки за модулите ---- */
+#clock,
+#battery,
+#network,
+#cpu,
+#memory,
+#disk,
+#pulseaudio,
+#tray,
+#temperature {
+    padding: 0 8px;
+    margin: 0 2px;
+}
+
+/* ---- Цветове по модули (One Dark) ---- */
+#network {
+    color: #56b6c2;
+}
+
+#temperature {
+    color: #d19a66;
+}
+#temperature.critical {
+    color: #e06c75;
+    font-weight: bold;
+}
+
+#cpu {
+    color: #98c379;
+}
+
+#memory {
+    color: #e5c07b;
+}
+
+#disk {
+    color: #61afef;
+}
+
+#pulseaudio {
+    color: #c678dd;
+}
+#pulseaudio.muted {
+    color: #5c6370;
+}
+
+#language {
+    color: #abb2bf;
+    border-bottom: 2px solid #61afef;
+}
+
+#battery {
+    color: #abb2bf;
+}
+#battery.charging {
+    color: #98c379;
+}
+#battery.plugged {
+    color: #61afef;
+}
+#battery.warning:not(.charging) {
+    color: #d19a66;
+}
+#battery.critical:not(.charging) {
+    color: #ffffff;
+    background-color: #e06c75;
+    animation-name: blink;
+    animation-duration: 0.8s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+#clock {
+    font-weight: bold;
+    color: #ffffff;
+}
+
+@keyframes blink {
+    to {
+        background-color: transparent;
+        color: #e06c75;
+    }
+}

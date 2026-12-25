@@ -1,0 +1,8 @@
+# След 10 минути (600 сек) - заключва екрана
+timeout 600 'swaylock -f'
+
+# След 15 минути (900 сек) - гаси мониторите
+timeout 900 'swaymsg "output * dpms off"' resume 'swaymsg "output * dpms on"'
+
+# Заключва екрана преди приспиване (при затваряне на капака)
+before-sleep 'swaylock -f && sleep 1'

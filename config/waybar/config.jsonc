@@ -1,0 +1,101 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 34,
+    "spacing": 4,
+
+    "modules-left": [
+        "sway/workspaces",
+        "sway/mode"
+    ],
+
+    "modules-center": [
+        "sway/window"
+    ],
+
+    "modules-right": [
+        "network",
+        "temperature",
+        "cpu",
+        "memory",
+        "disk",
+        "pulseaudio",
+        "battery",
+        "clock",
+        "tray"
+    ],
+
+    "sway/window": {
+        "max-length": 55,
+        "format": "{}"
+    },
+
+    "network": {
+        "interval": 2,
+        "format-wifi": "  ↓{bandwidthDownBytes} ↑{bandwidthUpBytes}",
+        "format-ethernet": "    ↓{bandwidthDownBytes} ↑{bandwidthUpBytes}",
+        "format-disconnected": "   Offline",
+        "tooltip-format": "{ifname}: {essid} ({signalStrength}%)\nIP: {ipaddr}\n\nЛяв клик: Избор на Wi-Fi/VPN\nДесен клик: Разширени настройки",
+        "on-click": "networkmanager_dmenu",
+        "on-click-right": "nm-connection-editor"
+    },
+
+    "temperature": {
+        "hwmon-path": "/sys/class/hwmon/hwmon5/temp1_input",
+        "format": " {temperatureC}°C",
+        "interval": 5,
+        "critical-threshold": 85
+    },
+
+    "cpu": {
+        "format": " {usage}%",
+        "interval": 5
+    },
+
+    "memory": {
+        "format": " {used:0.1f}G",
+        "interval": 5
+    },
+
+    "disk": {
+        "interval": 60,
+        "format": " {free}",
+        "path": "/"
+    },
+
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "󰝟 muted",
+        "format-icons": {
+            "default": ["", "", ""]
+        },
+        "scroll-step": 5,
+	"on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+        "on-click": "pavucontrol"
+    },
+
+    "battery": {
+        "format": "{icon} {capacity}%",
+        "format-charging": " {capacity}%",
+        "format-plugged": " {capacity}%",
+        "format-icons": ["", "", "", "", ""],
+        "interval": 30,
+        "tooltip-format": "{capacity}% ({power:.1f}W)\nОставащо време: {time}",
+        "states": {
+            "warning": 30,
+            "critical": 15
+        }
+    },
+
+    "clock": {
+        "format": " {:%H:%M}",
+        "format-alt": " {:%d.%m.%Y}",
+        "tooltip-format": "<big>{:%A, %d %B %Y}</big>\n\n<tt><small>{calendar}</small></tt>",
+        "interval": 60
+    },
+
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8
+    }
+}

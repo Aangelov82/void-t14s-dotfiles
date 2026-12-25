@@ -1,0 +1,162 @@
+# Sway configuration
+# Thinkpad T14s Gen2 AMD
+
+set $mod Mod4
+set $term kitty
+
+font pango:IBM Plex Sans 13
+
+# Appearance
+default_border pixel 2
+default_floating_border pixel 2
+gaps inner 6
+gaps outer 3
+smart_borders on
+smart_gaps on
+floating_modifier $mod normal
+
+# Цветове на рамките (пасват на One Dark темата в Kitty)
+# клас                  рамка   фон     текст   индикатор дъщерна_рамка
+client.focused          #61afef #282c34 #abb2bf #98c379   #61afef
+client.focused_inactive #3e4451 #21252b #abb2bf #3e4451   #3e4451
+client.unfocused        #282c34 #1e222a #5c6370 #282c34   #282c34
+client.urgent           #e06c75 #e06c75 #1e222a #e06c75   #e06c75
+
+# Keyboard
+input type:keyboard {
+    xkb_layout "us,bg"
+    xkb_variant ",phonetic"
+    xkb_options "grp:alt_shift_toggle,grp_led:caps"
+}
+
+# Touchpad
+input "1267:12693:ELAN0678:00_04F3:3195_Touchpad" {
+    tap enabled
+    dwt enabled
+    natural_scroll enabled
+    middle_emulation enabled
+}
+
+# ThinkPad TrackPoint
+input "2:10:TPPS/2_Elan_TrackPoint" {
+    accel_profile flat
+    pointer_accel 0.2
+}
+
+# Applications
+bindsym $mod+Return exec $term
+bindsym $mod+d exec wofi --show drun
+bindsym $mod+q kill
+bindsym $mod+Shift+e exec swaymsg exit
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+l exec swaylock -f
+bindsym $mod+t exec thunar
+bindsym $mod+o exec brave-origin-stable
+
+# Window navigation
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+# Layout
+bindsym $mod+b splith
+bindsym $mod+v splitv
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+
+# Fullscreen & Floating
+bindsym $mod+f fullscreen toggle
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+
+# Workspaces
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+
+# Brightness
+bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
+bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
+
+# Audio
+bindsym --locked XF86AudioMute exec pactl set-sink-mute @DEFAULT_SINK@ toggle
+bindsym --locked XF86AudioLowerVolume exec pactl set-sink-volume @DEFAULT_SINK@ -5%
+bindsym --locked XF86AudioRaiseVolume exec pactl set-sink-volume @DEFAULT_SINK@ +5%
+bindsym --locked XF86AudioMicMute exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
+
+# Wayland environment (ПОПРАВЕНО: вдигнато най-горе преди аутостарта)
+exec dbus-update-activation-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway SWAYSOCK
+#exec systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP SWAYSOCK
+
+# System authentication agent & Daemons
+exec /usr/libexec/polkit-gnome-authentication-agent-1
+exec_always "pkill kanshi; kanshi"
+exec autotiling
+exec waybar
+exec mako
+exec swayidle -w -C ~/.config/swayidle/config
+
+# Wallpaper
+output * bg /home/userx/Pictures/Wallpapers/girl.jpeg fill
+
+# Screenshots (увери се, че папката ~/Pictures/Screenshots съществува!)
+bindsym Print exec grim ~/Pictures/Screenshots/screenshot_$(date +%Y-%m-%d_%H-%M-%S).png
+bindsym Shift+Print exec grim -g "$(slurp)" - | wl-copy
+bindsym Ctrl+Print exec grim -g "$(slurp)" ~/Pictures/Screenshots/screenshot_$(date +%Y-%m-%d_%H-%M-%S).png
+
+# ===== Плаващи прозорци (Floating Rules) =====
+
+# Графичен миксер на звука (при клик върху звука в Waybar)
+for_window [app_id="org.pulseaudio.pavucontrol"] floating enable, resize set 750 500
+for_window [app_id="pavucontrol"] floating enable, resize set 750 500
+
+# Графичен мрежови редактор (при десен клик върху мрежата в Waybar)
+for_window [app_id="nm-connection-editor"] floating enable, resize set 650 550
+
+# Диалогови прозорци за отваряне/запазване на файлове (в Brave, Thunar и др.)
+for_window [window_role="pop-up"] floating enable
+for_window [window_role="bubble"] floating enable
+for_window [window_role="dialog"] floating enable
+for_window [window_type="dialog"] floating enable
+for_window [title="(?i)(Open File|Save File|Save As|Избор на файл|Запазване)"] floating enable, resize set 850 600
+
+# Picture-in-Picture (видео в малък прозорец от Brave/YouTube) - стои отгоре и се мести лесно
+for_window [title="Picture-in-Picture"] floating enable, sticky enable, resize set 480 270
+
+# Разпределение на работните пространства по монитори
+workspace 1 output eDP-1
+workspace 2 output DP-1
+
+# Изключване/включване на екрана на лаптопа при затваряне/отваряне на капака
+bindswitch --reload --locked lid:on output eDP-1 disable
+bindswitch --reload --locked lid:off output eDP-1 enable
+
+# Ръчно завъртане на екрана на лаптопа (eDP-1)
+bindsym $mod+Ctrl+Up    output eDP-1 transform normal
+bindsym $mod+Ctrl+Down  output eDP-1 transform 180
+bindsym $mod+Ctrl+Left  output eDP-1 transform 270
+bindsym $mod+Ctrl+Right output eDP-1 transform 90
+exec pipewire &

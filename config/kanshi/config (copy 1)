@@ -1,0 +1,16 @@
+# Docked профил – външен монитор + отворен лаптоп
+profile docked {
+    output eDP-1 enable mode 1920x1080@60Hz scale 1 position 0,0 transform normal
+    output DP-1 enable mode 1920x1080@120Hz scale 1 position 1920,0 transform normal
+}
+
+# Docked със затворен капак – само външен монитор
+profile docked-closed {
+    output eDP-1 disable
+    output DP-1 enable mode 1920x1080@120Hz scale 1 position 0,0 transform normal
+}
+
+# Laptop only – само вграденият дисплей (на батерия)
+profile laptop {
+    output eDP-1 enable mode 1920x1080@60Hz scale 1 position 0,0 transform 270
+}

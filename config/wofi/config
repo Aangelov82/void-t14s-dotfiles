@@ -1,0 +1,11 @@
+show=drun
+width=550
+height=420
+location=center
+prompt=Търсене...
+allow_images=true
+image_size=24
+insensitive=true
+matching=fuzzy
+term=kitty
+no_actions=true
