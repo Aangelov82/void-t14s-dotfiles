@@ -1,61 +1,57 @@
 # Void Linux + Sway Dotfiles (ThinkPad T14s Gen 2 AMD)
 
-Пълна конфигурация и автоматичен инсталационен скрипт за **Void Linux (glibc)** с **Sway (Wayland)**, оптимизирана за **Lenovo ThinkPad T14s Gen 2 (AMD Ryzen 5 PRO 5650U)** и щадяща очите при астигматизъм (цветова схема One Dark и шрифт Atkinson Hyperlegible).
+A complete configuration and automated installation script for **Void Linux (glibc)** with **Sway (Wayland)**, optimized for the **Lenovo ThinkPad T14s Gen 2 (AMD Ryzen 5 PRO 5650U)**. It is designed to be easy on the eyes for those with astigmatism (featuring the One Dark color scheme and the Atkinson Hyperlegible font).
 
 ---
 
-## 1. Възстановяване при нова чиста инсталация на Void Linux
+## 1. Setting up a fresh Void Linux installation
 
-1. Инсталирай базовия **Void Linux (glibc)** от Live ISO (при инсталацията избери `network` да се конфигурира с `dhcpcd`, за да имаш интернет веднага след рестарт).
-2. След първото влизане в конзолата изпълни:
+1. Install the base **Void Linux (glibc)** system from the Live ISO (during installation, select `dhcpcd` for network configuration to ensure internet access immediately after reboot).
+2. After logging into the console for the first time, run:
 ```bash
 sudo xbps-install -Sy git
 git clone https://github.com/Aangelov82/void-t14s-dotfiles.git
 cd void-t14s-dotfiles
 ./install.sh
 ```
-3. По желание: създай 4 GB `swapfile` (ако не е направен при инсталацията):
+3. Optional: Create a 4 GB `swapfile` (if one wasn't created during the initial installation):
 ```bash
 sudo fallocate -l 4G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
 echo '/swapfile none swap defaults,pri=10 0 0' | sudo tee -a /etc/fstab
 ```
-4. Рестартирай системата (`sudo reboot`) — ще те посрещне графичният вход **Ly** (с анимацията на Матрицата).
-5. Копирай тапетите си (`girl.jpeg`, `flower.jpg`) в `~/Pictures/Wallpapers/`.
+4. Reboot the system (`sudo reboot`) — you will be greeted by the **Ly** graphical login screen (featuring a *Matrix*-style animation).
+5. Copy your wallpapers (`girl.jpeg`, `flower.jpg`) into `~/Pictures/Wallpapers/`. ---
+
+## 2. What `./install.sh` does automatically
+
+* **System Services (`runit`):** Enables `dbus`, `elogind`, `NetworkManager`, `bluetoothd`, `tlp`, `zramen`, and the `ly` display manager (while disabling `dhcpcd`/`wpa_supplicant`).
+* **Video and Wayland:** Installs `mesa-dri` and `mesa-vaapi` (hardware video acceleration for AMD Radeon), `sway`, `waybar`, `wofi`, `mako`, `swaylock`, `swayidle`, `kanshi` (profiles for laptops and docking stations), `autotiling`, and `xdg-desktop-portal-wlr`.
+* **Browser (`brave-origin-stable`):** Installed automatically via the installation script from `itsmeCRYPTD/install.sh` (`CHANNEL=origin`) into `/opt/brave.com`; launched using `Mod4 + o`.
+* **File Manager and Peripherals:** Includes `thunar` with `gvfs` and `gvfs-mtp` (for Android phones), `udisks2` (for automatic mounting of flash drives), `file-roller` + `7zip` (for `.zip`/`.rar` archives), and `blueman` (for Bluetooth mice/headphones).
+* **Networking:** Copies `networkmanager_dmenu` to `/usr/local/bin/` (accessible via a left-click in Waybar; a right-click opens `nm-connection-editor`). * **Terminal and Fonts (for astigmatism):** Installs `kitty`, `zsh` + plugins, `Atkinson Hyperlegible Mono` (14pt Regular), and `IBM Plex`.
+* **Hardware (ThinkPad T14s Gen 2):**
+* **TLP (`/etc/tlp.d/01-thinkpad.conf`):** Battery charging threshold set between **75% and 80%**; when plugged in: `balanced` mode + `CPU_BOOST=1`; on battery: `low-power` mode + `CPU_BOOST=0` (prevents noise and overheating). 
+* **Memory (`/etc/sysctl.d/99-memory.conf`):** `vm.swappiness=100`, `vm.vfs_cache_pressure=50`, `vm.page-cluster=0`.
 
 ---
 
-## 2. Какво прави `./install.sh` автоматично
+## 3. Daily Commands (Zsh Aliases)
 
-* **Системни услуги (`runit`):** Активира `dbus`, `elogind`, `NetworkManager`, `bluetoothd`, `tlp`, `zramen` и дисплей мениджъра `ly` (и спира `dhcpcd`/`wpa_supplicant`).
-* **Видео и Wayland:** Инсталира `mesa-dri` и `mesa-vaapi` (хардуерно видео ускорение за AMD Radeon), `sway`, `waybar`, `wofi`, `mako`, `swaylock`, `swayidle`, `kanshi` (профили за лаптоп и докинг станция), `autotiling` и `xdg-desktop-portal-wlr`.
-* **Браузър (`brave-origin-stable`):** Инсталира се автоматично чрез инсталационния скрипт от `itsmeCRYPTD/install.sh` (`CHANNEL=origin`) в `/opt/brave.com` и се стартира с `Mod4 + o`.
-* **Файлов мениджър и периферия:** `thunar` с `gvfs`, `gvfs-mtp` (за Android телефони), `udisks2` (за автоматично монтиране на флашки), `file-roller` + `7zip` (за `.zip`/`.rar` архиви) и `blueman` (за Bluetooth мишка/слушалки).
-* **Мрежа:** Копира `networkmanager_dmenu` в `/usr/local/bin/` (отваря се с ляв клик в Waybar; десен клик отваря `nm-connection-editor`).
-* **Терминал и Шрифтове (за астигматизъм):** Инсталира `kitty`, `zsh` + плъгини, `Atkinson Hyperlegible Mono` (14pt Regular) и `IBM Plex`.
-* **Хардуер (ThinkPad T14s Gen 2):**
-  * **TLP (`/etc/tlp.d/01-thinkpad.conf`):** Зареждане на батерията между **75% и 80%**; на зарядно `balanced` + `CPU_BOOST=1`; на батерия `low-power` + `CPU_BOOST=0` (без шум и греене).
-  * **Памет (`/etc/sysctl.d/99-memory.conf`):** `vm.swappiness=100`, `vm.vfs_cache_pressure=50`, `vm.page-cluster=0`.
-
----
-
-## 3. Ежедневни команди (Zsh псевдоними)
-
-| Команда | Действие |
+| Command | Action |
 | :--- | :--- |
-| `update` | Обновява системата (`sudo xbps-install -Su`). Достатъчно е веднъж на 1–2 седмици. |
-| `install <пакет>` | Инсталира нов пакет от хранилищата. |
-| `search <дума>` | Търси пакет в хранилищата. |
-| `remove <пакет>` | Премахва пакет и ненужните зависимости. |
-| `clean` | Чисти стария кеш и старите ядра (**пускай само след рестарт при ъпдейт на ядрото!**). |
+| `update` | Updates the system (`sudo xbps-install -Su`). Running this once every 1–2 weeks is sufficient. |
+| `install <package>` | Installs a new package from the repositories. |
+| `search <term>` | Searches for a package in the repositories. |
+| `remove <package>` | Removes a package and its unnecessary dependencies. |
+| `clean` | Cleans up old cache and old kernels (**run only after a reboot following a kernel update!**). |
 
-### Ръчни профили за захранване (TLP)
-* `sudo tlp performance` — максимална мощност на процесора.
-* `sudo tlp balanced` — балансиран режим (по подразбиране на зарядно).
-* `sudo tlp power-saver` — максимално пестене на батерия и тишина.
+### Manual Power Profiles (TLP)
+* `sudo tlp performance` — sets the processor to maximum performance. * `sudo tlp balanced` — balanced mode (default when on AC power).
+* `sudo tlp power-saver` — maximum battery saving and quiet operation.
 
 ---
 
-## 4. Обновяване на това хранилище при промяна
+## 4. Updating this repository when changes are made
 
 ```bash
 cp -r ~/.config/sway ~/void-t14s-dotfiles/config/
