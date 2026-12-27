@@ -115,7 +115,9 @@ exec dbus-update-activation-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
 exec /usr/libexec/polkit-gnome-authentication-agent-1
 exec_always "pkill kanshi; kanshi"
 exec autotiling
-exec waybar
+# Стартиране на аудиото в правилния ред
+exec pipewire &
+exec sleep 1 && waybar
 exec mako
 exec swayidle -w -C ~/.config/swayidle/config
 
@@ -159,4 +161,4 @@ bindsym $mod+Ctrl+Up    output eDP-1 transform normal
 bindsym $mod+Ctrl+Down  output eDP-1 transform 180
 bindsym $mod+Ctrl+Left  output eDP-1 transform 270
 bindsym $mod+Ctrl+Right output eDP-1 transform 90
-exec pipewire &
+
