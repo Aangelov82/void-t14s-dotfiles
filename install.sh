@@ -1,73 +1,56 @@
-#!/usr/bin/env bash
+#!/bin/sh
+# install.sh — главно меню за инсталация на Void + Sway dotfiles
+# Извиква скриптовете в scripts/ поетапно.
+
 set -e
 
-REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+SCRIPTS="$SCRIPT_DIR/scripts"
 
-echo "=== 1. Installing packages from Void XBPS ==="
-sudo xbps-install -Syu
-sudo xbps-install -Sy \
-  sway waybar wofi kitty mako swaylock swayidle kanshi autotiling \
-  grim slurp wl-clipboard brightnessctl \
-  pipewire wireplumber pipewire-pulse pavucontrol \
-  NetworkManager python3-gobject libnm network-manager-applet git \
-  bluez blueman libspa-bluetooth \
-  thunar thunar-archive-plugin thunar-volman file-roller gvfs gvfs-mtp udisks2 android-udev-rules unzip 7zip \
-  mpv mesa-vaapi libreoffice libreoffice-gtk3 gthumb stellarium mousepad \
-  zsh zsh-autosuggestions zsh-syntax-highlighting \
-  tlp zramen stress-ng python3-pipx libnotify \
-  linux-firmware-amd xdg-desktop-portal xdg-desktop-portal-wlr \
-  font-ibm-plex-ttf font-atkinson-hyperlegible nerd-fonts-symbols-ttf papirus-icon-theme
+show_menu() {
+    echo ""
+    echo "=== Void T14s Recovery Sequence ==="
+    echo ""
+    echo "  0) 00-check-system.sh   — проверка на системата"
+    echo "  1) 01-base.sh           — базова система и мрежа"
+    echo "  2) 02-sway.sh           — минимална Sway среда"
+    echo "  3) 03-applications.sh   — браузър и инструменти"
+    echo "  4) 04-services.sh       — услуги (Bluetooth, Polkit)"
+    echo "  5) 05-display-manager.sh — Ly display manager"
+    echo "  6) 06-dotfiles.sh       — копиране на конфигурации"
+    echo "  7) 07-hardware.sh       — TLP, zram, swap, sysctl"
+    echo "  q) Изход"
+    echo ""
+    printf "Избери етап [0-7/q]: "
+}
 
-echo "=== 2. Activating Runit services ==="
-sudo rm -f /var/service/dhcpcd /var/service/wpa_supplicant
-for svc in NetworkManager bluetoothd tlp zramen; do
-    [ -d "/etc/sv/$svc" ] && sudo ln -sf "/etc/sv/$svc" /var/service/
+run_stage() {
+    stage="$1"
+    script="$2"
+    echo ""
+    echo ">>> Стартиране на $script ..."
+    if [ -x "$SCRIPTS/$script" ]; then
+        "$SCRIPTS/$script"
+        echo ">>> $script завършен успешно"
+    else
+        echo "ГРЕШКА: $SCRIPTS/$script не е изпълним или не съществува"
+        exit 1
+    fi
+}
+
+while true; do
+    show_menu
+    read -r choice
+    case "$choice" in
+        0) run_stage 0 "00-check-system.sh" ;;
+        1) run_stage 1 "01-base.sh" ;;
+        2) run_stage 2 "02-sway.sh" ;;
+        3) run_stage 3 "03-applications.sh" ;;
+        4) run_stage 4 "04-services.sh" ;;
+        5) run_stage 5 "05-display-manager.sh" ;;
+        6) run_stage 6 "06-dotfiles.sh" ;;
+        7) run_stage 7 "07-hardware.sh" ;;
+        q|Q) echo "Изход."; exit 0 ;;
+        *) echo "Невалиден избор. Опитай отново." ;;
+    esac
 done
-
-echo "=== 3. User Groups and Zsh ==="
-sudo usermod -aG network,bluetooth,video "$USER"
-if [ "$SHELL" != "/bin/zsh" ] && [ -x /bin/zsh ]; then
-    chsh -s /bin/zsh
-fi
-
-echo "=== 4. Copying user configs, fonts, and wallpapers ==="
-mkdir -p "$HOME/.config" "$HOME/.local/share/fonts" "$HOME/Pictures/Wallpapers" "$HOME/Pictures/Screenshots"
-cp -r "$REPO_DIR/config/"* "$HOME/.config/"
-[ -f "$REPO_DIR/zshrc" ] && cp "$REPO_DIR/zshrc" "$HOME/.zshrc"
-[ -d "$REPO_DIR/fonts" ] && cp -r "$REPO_DIR/fonts/"* "$HOME/.local/share/fonts/" && fc-cache -fv
-
-echo "=== 5. Installing external tools ==="
-if [ -f "$REPO_DIR/local_bin/networkmanager_dmenu" ]; then
-    sudo cp "$REPO_DIR/local_bin/networkmanager_dmenu" /usr/local/bin/
-    sudo chmod +x /usr/local/bin/networkmanager_dmenu
-fi
-if command -v pipx >/dev/null 2>&1; then
-    pipx install s-tui || true
-    pipx ensurepath || true
-fi
-
-echo "=== 6. System Settings (/etc/tlp.d и /etc/sysctl.d) ==="
-if [ -d "$REPO_DIR/etc/tlp.d" ]; then
-    sudo mkdir -p /etc/tlp.d
-    sudo cp -r "$REPO_DIR/etc/tlp.d/"* /etc/tlp.d/
-    sudo tlp start || true
-fi
-if [ -f "$REPO_DIR/etc/99-memory.conf" ]; then
-    sudo cp "$REPO_DIR/etc/99-memory.conf" /etc/sysctl.d/
-    sudo sysctl --system || true
-fi
-
-echo "=== 7. Mousepad font setting ==="
-if command -v gsettings >/dev/null 2>&1; then
-    dbus-run-session gsettings set org.xfce.mousepad.preferences.view use-default-monospace-font false || true
-    dbus-run-session gsettings set org.xfce.mousepad.preferences.view font-name 'Atkinson Hyperlegible Mono 14' || true
-fi
-
-echo "=== 8. Installing Brave Browser (Brave Origin) ==="
-
-if ! command -v brave-origin-stable >/dev/null 2>&1; then
-    curl -fsSL https://raw.githubusercontent.com/itsmeCRYPTD/install.sh/main/install.sh \
-        | FLAVOR=origin sh
-fi
-
-echo "=== DONE! Restart the system for all services and groups to take effect. ==="
