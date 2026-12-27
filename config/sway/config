@@ -117,7 +117,8 @@ exec_always "pkill kanshi; kanshi"
 exec autotiling
 # Стартиране на аудиото в правилния ред
 exec pipewire &
-exec sleep 1 && waybar
+exec sleep 0.5 && wireplumber &
+exec sleep 1.5 && waybar
 exec mako
 exec swayidle -w -C ~/.config/swayidle/config
 
